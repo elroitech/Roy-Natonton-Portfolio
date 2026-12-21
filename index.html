@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roy Nolan Natonton — Portfolio</title>
+  <meta name="description" content="Creative, technical, and operations remote support—social graphics, WordPress, SaaS/web apps, and Lean Six Sigma SOPs." />
+  <meta property="og:title" content="Roy Nolan Natonton — Portfolio" />
+  <meta property="og:description" content="DFSS Green Belt • CLSSYB • CCNA • IBM AI Fundamentals. Available for AU/NZ & PHT daytime remote work." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/roy_profile_photo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090e1a;
+      --bg-elevated: #0f172a;
+      --surface: #162033;
+      --surface-recessed: #0b1220;
+      --surface-hover: #1d2b44;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #eab308;
+      --accent-soft: rgba(234, 179, 8, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(234, 179, 8, 0.45);
+      --inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-card: 0 10px 28px rgba(2, 6, 23, 0.35);
+      --shadow-lift: 0 18px 40px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(234, 179, 8, 0.25);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(900px 420px at 15% -4%, rgba(234, 179, 8, 0.11), transparent 60%),
+        radial-gradient(760px 460px at 92% 8%, rgba(56, 189, 248, 0.07), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .stat-num {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .icon-sm {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 52px 20px 68px; }
+
+    /* Header with Profile Photo */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+      padding: 28px;
+      background: linear-gradient(160deg, rgba(22, 32, 51, 0.92), rgba(11, 18, 32, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--inset), var(--shadow-card);
+    }
+    .avatar {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 0 6px rgba(234, 179, 8, 0.12), 0 12px 28px rgba(0, 0, 0, 0.45);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .header-info { flex: 1; min-width: 240px; }
+    h1 { margin: 0 0 6px; font-size: 2.15rem; letter-spacing: -0.03em; line-height: 1.15; }
+    .creds {
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+      font-size: 0.84rem;
+      letter-spacing: 0.01em;
+      margin-bottom: 8px;
+    }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+    .bio {
+      color: var(--text);
+      font-size: 0.96rem;
+      margin: 0 0 16px;
+      max-width: 60ch;
+    }
+    .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .contact a,
+    .contact button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text);
+      text-decoration: none;
+      background: var(--surface-recessed);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--inset);
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .contact a:hover,
+    .contact button:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .contact .cert-btn {
+      background: var(--accent-soft);
+      border-color: rgba(234, 179, 8, 0.35);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0;
+      padding: 22px;
+      background: linear-gradient(180deg, var(--surface), var(--surface-recessed));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: var(--inset), var(--shadow-card);
+    }
+    .stat-num {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* 3-Column Role Switcher Cards */
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 0 0 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .solution-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      cursor: pointer;
+      box-shadow: var(--inset), var(--shadow-card);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .solution-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--inset), var(--shadow-lift);
+    }
+    .solution-card.active {
+      background: linear-gradient(155deg, rgba(234, 179, 8, 0.16), var(--surface) 65%);
+      border-color: var(--accent);
+      box-shadow: var(--inset), 0 12px 30px rgba(234, 179, 8, 0.14);
+    }
+    .solution-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .solution-card.active h3 { color: var(--accent); }
+    .solution-card h3 .icon { color: var(--accent); }
+    .solution-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .panel { display: none; animation: fadeIn 0.22s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--inset), var(--shadow-card);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.05rem; letter-spacing: -0.015em; color: var(--accent); }
+    .card ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.94rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(234, 179, 8, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+
+    /* Filterable Gallery & Video Cards */
+    .section-title { font-size: 1.18rem; letter-spacing: -0.015em; margin: 30px 0 10px; color: var(--text); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      box-shadow: var(--inset);
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #090e1a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--inset), var(--shadow-card);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .media-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--inset), var(--shadow-lift);
+    }
+    .media-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      background: var(--surface-recessed);
+    }
+    .media-card video,
+    .media-card iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border: 0;
+      background: #000;
+    }
+    .media-card.vertical video,
+    .media-card.vertical iframe {
+      aspect-ratio: 9 / 16;
+    }
+    .media-card .caption {
+      padding: 13px 15px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: linear-gradient(180deg, rgba(22, 32, 51, 0.72), var(--surface-recessed));
+      border-top: 1px solid var(--border);
+    }
+    .media-card .caption strong { color: var(--text); display: block; margin-bottom: 3px; }
+    .card-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* CTA Closing Section */
+    .cta-box {
+      margin-top: 52px;
+      padding: 46px 24px;
+      text-align: center;
+      background:
+        radial-gradient(500px 220px at 50% 60%, rgba(234, 179, 8, 0.14), transparent 70%),
+        linear-gradient(160deg, var(--surface) 0%, var(--surface-recessed) 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--inset), var(--shadow-card);
+    }
+    .cta-box h2 {
+      margin: 0 0 22px;
+      font-size: 1.95rem;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .cta-circle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #090e1a;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 0 0 8px rgba(234, 179, 8, 0.14), 0 12px 28px rgba(234, 179, 8, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cta-circle:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 12px rgba(234, 179, 8, 0.22), 0 16px 36px rgba(234, 179, 8, 0.38);
+    }
+
+    /* Scrollable Certificates Modal */
+    #certs-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+    #certs-modal.open { display: flex; }
+    .certs-sheet {
+      width: min(860px, 96vw);
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--inset), 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+    .certs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(11, 18, 32, 0.94);
+      border-bottom: 1px solid var(--border);
+    }
+    .certs-head h2 { margin: 0; font-size: 1rem; color: var(--accent); }
+    .certs-actions { display: flex; gap: 10px; align-items: center; }
+    .certs-close {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #090e1a;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .certs-scroll {
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: var(--surface-recessed);
+    }
+    .cert-page {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .cert-page figcaption {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .cert-page img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: var(--surface-recessed);
+      display: block;
+      cursor: zoom-in;
+    }
+
+    /* Lightbox Popup */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1100;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    #lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 22px; }
+      .stats-strip { grid-template-columns: 1fr; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="avatar" src="assets/roy_profile_photo.jpg" alt="Roy Nolan Natonton" />
+      <div class="header-info">
+        <h1>Roy Nolan Natonton</h1>
+        <div class="creds">DFSS Green Belt &bull; CLSSYB &bull; CCNA &bull; IBM AI Fundamentals</div>
+        <div class="meta">Taytay, Rizal, Philippines &bull; Available Part-Time or Full-Time (AU/NZ Business Hours / PHT Daytime)</div>
+        <p class="bio">
+          I help busy business owners save time by handling the creative, technical, and day-to-day admin work that keeps operations moving—from social graphics and WordPress updates to web portals and clean SOPs. With a background in IT leadership and Lean Six Sigma, I work independently, hit deadlines, and keep your workflows organized during Philippine and Australian business hours.
+        </p>
+        <div class="contact">
+          <a href="mailto:roynatonton@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            roynatonton@gmail.com
+          </a>
+          <button type="button" id="copy-email-btn" onclick="copyEmail()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Email
+          </button>
+          <a href="tel:+639152864675">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +63 915 286 4675
+          </a>
+          <a href="https://www.linkedin.com/in/roy-n-4b683280/" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            LinkedIn
+          </a>
+          <button type="button" class="cert-btn" onclick="openCertsModal()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            Certificates
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip" aria-label="Career Highlights">
+      <div>
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Visual &amp; Digital Projects</div>
+      </div>
+      <div>
+        <div class="stat-num">30%</div>
+        <div class="stat-label">Downtime Reduced (IT Lead)</div>
+      </div>
+      <div>
+        <div class="stat-num">07+</div>
+        <div class="stat-label">Years Digital &amp; Remote Exp.</div>
+      </div>
+    </div>
+
+    <!-- Single Role Switcher (3-Column Cards) -->
+    <div id="role-switcher" class="solutions-grid" role="tablist" aria-label="Role Focus">
+      <div class="solution-card active" data-tab="creative" role="tab" tabindex="0">
+        <h3>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          Creative &amp; Social
+        </h3>
+        <ul>
+          <li>Canva &amp; Photoshop Graphics</li>
+          <li>Short-Form Reels &amp; Carousels</li>
+          <li>WordPress Content Updates</li>
+        </ul>
+      </div>
+      <div class="solution-card" data-tab="tech" role="tab" tabindex="0">
+        <h3>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          Tech, AI &amp; Systems
+        </h3>
+        <ul>
+          <li>Web Apps &amp; SaaS Support</li>
+          <li>Client Portals &amp; Dashboards</li>
+          <li>Cloud Deployment &amp; Docs</li>
+        </ul>
+      </div>
+      <div class="solution-card" data-tab="ops" role="tab" tabindex="0">
+        <h3>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Operations &amp; Admin
+        </h3>
+        <ul>
+          <li>SOPs &amp; Process Mapping</li>
+          <li>Notion, Trello &amp; Workspace</li>
+          <li>Structured Remote Support</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CREATIVE TAB -->
+    <section id="creative" class="panel active" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2>What I Do</h2>
+          <ul>
+            <li>Static social graphics, flyers &amp; brand-aligned assets in Canva &amp; Photoshop</li>
+            <li>Short-form video &amp; reel editing in CapCut from raw site/client footage</li>
+            <li>Before-and-after project showcases &amp; clean content calendars</li>
+            <li>Natural Australian English captions &amp; local keyword tagging</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Relevant Experience</h2>
+          <p><strong>Digital Solutions Specialist &amp; Graphic Artist</strong> (2016–2023)<br/>Delivered 100+ visual branding, digital asset management, and marketing workflow projects for cross-industry businesses, adhering strictly to client brand guidelines.</p>
+          <div class="pill-row" data-tools="canva,photoshop,capcut,wordpress"></div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Portfolio Samples &amp; Videos</h3>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="graphic">Graphics</button>
+        <button class="filter-btn" data-filter="video">Videos / Reels</button>
+      </div>
+      <div id="creative-gallery" class="media-grid"></div>
+    </section>
+
+    <!-- TECH & AI TAB -->
+    <section id="tech" class="panel" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2>What I Do</h2>
+          <ul>
+            <li>Multi-tenant SaaS &amp; web/mobile app support (AI-assisted workflows)</li>
+            <li>Cloud deployment, version control &amp; hosting maintenance</li>
+            <li>Process mapping, testing &amp; clear system documentation</li>
+            <li>IT troubleshooting &amp; workflow automation support</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Relevant Experience</h2>
+          <p><strong>Founder &amp; Full-Stack SaaS Developer — NehemSys</strong> (2026–Present)<br/>Architected a multi-tenant SaaS platform using Next.js, Supabase, PostgreSQL &amp; TypeScript.</p>
+          <p style="margin-top:10px;"><strong>Full-Stack AI Mobile Developer — Theosea</strong> (2025–2026)<br/>Built cross-platform mobile apps with Flutter, Dart, Firebase &amp; Hive using AI-assisted workflows.</p>
+          <div class="pill-row" data-tools="nextjs,supabase,vercel,cloudflare,flutter"></div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Project Demos</h3>
+      <div id="tech-gallery" class="media-grid"></div>
+    </section>
+
+    <!-- OPERATIONS & ADMIN TAB -->
+    <section id="ops" class="panel" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2>What I Do</h2>
+          <ul>
+            <li>SOPs, workflow mapping &amp; Lean Six Sigma process improvement</li>
+            <li>Workspace organization in Notion, Trello, Slack &amp; Google Workspace</li>
+            <li>Task &amp; timeline tracking, vendor coordination &amp; documentation</li>
+            <li>Structured IT &amp; operational support for remote teams</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Relevant Experience</h2>
+          <p><strong>IT Supervisor &amp; Technical Lead — Tricity Medical Center</strong> (2015–2016)<br/>Supervised a 3-person IT team supporting 20–50 staff. Reduced critical system downtime by <strong>30%</strong> through process improvement protocols and proactive maintenance.</p>
+          <div class="pill-row" data-tools="notion,trello,workspace,slack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="cta-box">
+      <h2>Anything in Mind?<br /><span style="color:var(--accent);">Let's Talk</span></h2>
+      <a class="cta-circle" href="mailto:roynatonton@gmail.com">
+        Let's Talk
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </section>
+
+    <footer>
+      Bachelor of Science in Information Technology — St. Paul University Quezon City
+    </footer>
+  </div>
+
+  <!-- Scrollable Certificates Modal -->
+  <div id="certs-modal" onclick="if (event.target === this) closeCertsModal()">
+    <div class="certs-sheet" role="dialog" aria-modal="true" aria-label="Certificates Preview">
+      <div class="certs-head">
+        <h2>Certificates Preview (9 Pages)</h2>
+        <div class="certs-actions">
+          <button class="certs-close" type="button" onclick="closeCertsModal()">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            Close
+          </button>
+        </div>
+      </div>
+      <div id="certs-scroll" class="certs-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="Preview" />
+  </div>
+
+  <script>
+    // Tool Icons for Relevant Experience Pills
+    const TOOL_META = {
+      canva: {
+        label: 'Canva',
+        svg: '<circle cx="12" cy="12" r="9" fill="#00C4CC"/><text x="12" y="15.5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">C</text>'
+      },
+      photoshop: {
+        label: 'Photoshop',
+        svg: '<rect x="2" y="2" width="20" height="20" rx="4" fill="#001E36" stroke="#31A8FF" stroke-width="1.5"/><text x="12" y="15.5" text-anchor="middle" fill="#31A8FF" font-size="9.5" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Ps</text>'
+      },
+      capcut: {
+        label: 'CapCut',
+        svg: '<rect x="2" y="3" width="20" height="18" rx="4" fill="#111827" stroke="#f8fafc" stroke-width="1.4"/><path d="m10 8.5 6.5 3.5-6.5 3.5v-7z" fill="#f8fafc"/>'
+      },
+      wordpress: {
+        label: 'WordPress',
+        svg: '<circle cx="12" cy="12" r="9.5" fill="#21759B"/><text x="12" y="15.5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Georgia,serif">W</text>'
+      },
+      nextjs: {
+        label: 'Next.js',
+        svg: '<circle cx="12" cy="12" r="9.5" fill="#090e1a" stroke="#f8fafc" stroke-width="1.4"/><path d="M8.5 16V8l7.8 9.8" stroke="#f8fafc" stroke-width="1.8" fill="none"/><path d="M15.5 8v4.5" stroke="#f8fafc" stroke-width="1.8"/>'
+      },
+      supabase: {
+        label: 'Supabase',
+        svg: '<path d="M13.2 2.5 5 13.5h6.6l-.8 8 8.2-11h-6.6l.8-8z" fill="#3ECF8E"/>'
+      },
+      vercel: {
+        label: 'Vercel',
+        svg: '<path d="M12 4 21 19.5H3L12 4z" fill="#f8fafc"/>'
+      },
+      cloudflare: {
+        label: 'Cloudflare',
+        svg: '<path d="M6.5 17.5h11.8a3.2 3.2 0 0 0 .4-6.4 4.8 4.8 0 0 0-9.3-1.4A3.5 3.5 0 0 0 6.5 17.5z" fill="#F38020"/>'
+      },
+      flutter: {
+        label: 'Flutter',
+        svg: '<path d="M14.5 3 5 12.5l3 3L20.5 3h-6zm0 9.5L9.5 17.5 14.5 22h6l-5-5 5-4.5h-6z" fill="#54C5F8"/>'
+      },
+      notion: {
+        label: 'Notion',
+        svg: '<rect x="3" y="3" width="18" height="18" rx="3" fill="#f8fafc"/><text x="12" y="16" text-anchor="middle" fill="#090e1a" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">N</text>'
+      },
+      trello: {
+        label: 'Trello',
+        svg: '<rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="#0079BF"/><rect x="6" y="6" width="4.5" height="11" rx="1" fill="#fff"/><rect x="13.5" y="6" width="4.5" height="7" rx="1" fill="#fff"/>'
+      },
+      workspace: {
+        label: 'Google Workspace',
+        svg: '<path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5v-9z" fill="none" stroke="#eab308" stroke-width="2"/><path d="m8 12 2.5 2.5L16 9" fill="none" stroke="#4ade80" stroke-width="2"/>'
+      },
+      slack: {
+        label: 'Slack',
+        svg: '<rect x="5" y="11" width="6" height="3" rx="1.5" fill="#E01E5A"/><rect x="11" y="5" width="3" height="6" rx="1.5" fill="#36C5F0"/><rect x="13" y="10" width="6" height="3" rx="1.5" fill="#2EB67D"/><rect x="10" y="13" width="3" height="6" rx="1.5" fill="#ECB22E"/>'
+      }
+    };
+
+    document.querySelectorAll('.pill-row[data-tools]').forEach(row => {
+      const keys = (row.dataset.tools || '').split(',').map(s => s.trim()).filter(Boolean);
+      row.innerHTML = keys.map(key => {
+        const meta = TOOL_META[key] || { label: key, svg: '' };
+        return `
+          <span class="pill">
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">${meta.svg}</svg>
+            ${escapeHtml(meta.label)}
+          </span>`;
+      }).join('');
+    });
+
+    // Role Cards Switcher
+    const roleCards = document.querySelectorAll('.solution-card[data-tab]');
+    const panels = document.querySelectorAll('.panel');
+
+    function activateTab(tabId) {
+      const target = document.getElementById(tabId) ? tabId : 'creative';
+      roleCards.forEach(c => c.classList.toggle('active', c.dataset.tab === target));
+      panels.forEach(p => p.classList.toggle('active', p.id === target));
+    }
+
+    roleCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.dataset.tab;
+        history.replaceState(null, '', '#' + id);
+        activateTab(id);
+      });
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (initialHash) activateTab(initialHash);
+    window.addEventListener('hashchange', () => activateTab(window.location.hash.replace('#', '')));
+
+    // Copy Email Helper
+    function copyEmail() {
+      const btn = document.getElementById('copy-email-btn');
+      const email = 'roynatonton@gmail.com';
+      const setCopied = () => {
+        if (!btn) return;
+        const prev = btn.innerHTML;
+        btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Copied!';
+        setTimeout(() => { btn.innerHTML = prev; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(setCopied).catch(() => {});
+      }
+    }
+
+    // Lightbox Helper
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    // Scrollable Certificates Modal
+    const CERT_PAGES = [
+      'assets/certs/1.jpg',
+      'assets/certs/2.jpg',
+      'assets/certs/3.jpg',
+      'assets/certs/4.jpg',
+      'assets/certs/5.jpg',
+      'assets/certs/6.jpg',
+      'assets/certs/7.jpg',
+      'assets/certs/8.jpg',
+      'assets/certs/9.jpg'
+    ];
+
+    function openCertsModal(e) {
+      if (e) e.preventDefault();
+      const container = document.getElementById('certs-scroll');
+      if (container && !container.dataset.loaded) {
+        container.innerHTML = CERT_PAGES.map((src, i) => `
+          <figure class="cert-page">
+            <figcaption>Page ${i + 1} of ${CERT_PAGES.length} — Click to zoom</figcaption>
+            <img src="${escapeHtml(src)}" alt="Certificate page ${i + 1}" loading="lazy" onclick="openLightbox('${escapeHtml(src)}')" />
+          </figure>
+        `).join('');
+        container.dataset.loaded = '1';
+      }
+      document.getElementById('certs-modal').classList.add('open');
+    }
+
+    function closeCertsModal() {
+      document.getElementById('certs-modal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('lightbox');
+        if (lb && lb.style.display === 'flex') {
+          lb.style.display = 'none';
+          return;
+        }
+        closeCertsModal();
+      }
+    });
+
+    // Deterministic visual palettes for multi-reel social & project galleries
+    const TIKTOK_THEMES = [
+      { gradient: 'linear-gradient(160deg, #1e293b 0%, #0f172a 55%, #3b2f0b 100%)', accent: '#eab308' },
+      { gradient: 'linear-gradient(160deg, #132a3a 0%, #0b1220 55%, #0f4c5c 100%)', accent: '#2dd4bf' },
+      { gradient: 'linear-gradient(160deg, #2d1b36 0%, #0f172a 55%, #5c1d38 100%)', accent: '#fb7185' },
+      { gradient: 'linear-gradient(160deg, #1e1f4b 0%, #0b1220 55%, #312e81 100%)', accent: '#818cf8' },
+      { gradient: 'linear-gradient(160deg, #1b3328 0%, #0b1220 55%, #166534 100%)', accent: '#4ade80' }
+    ];
+
+    function getThemeForId(videoId) {
+      const digits = String(videoId || '0');
+      let sum = 0;
+      for (let i = 0; i < digits.length; i++) sum += digits.charCodeAt(i);
+      return TIKTOK_THEMES[sum % TIKTOK_THEMES.length];
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    // Scalable Creative Gallery — add one line per photo/video
+    const creativeItems = [
+      { type: 'graphic', title: 'Social Media Graphic', desc: 'Static promotional design created in Canva / Photoshop.', src: 'assets/1.jpg' },
+      { type: 'graphic', title: 'Social Media Graphic', desc: 'Static promotional design created in Canva / Photoshop.', src: 'assets/2.jpg' },
+      { type: 'graphic', title: 'Social Media Graphic', desc: 'Static promotional design created in Canva / Photoshop.', src: 'assets/3.jpg' },
+      { type: 'graphic', title: 'Social Media Graphic', desc: 'Static promotional design created in Canva / Photoshop.', src: 'assets/4.jpg' },
+      { type: 'graphic', title: 'Social Media Graphic', desc: 'Static promotional design created in Canva / Photoshop.', src: 'assets/5.jpg' },
+      { type: 'graphic', title: 'Social Media Graphic', desc: 'Static promotional design created in Canva / Photoshop.', src: 'assets/6.png' },
+      { type: 'graphic', title: 'Social Media Graphic', desc: 'Static promotional design created in Canva / Photoshop.', src: 'assets/7.png' },
+      { type: 'graphic', title: 'Social Media Graphic', desc: 'Static promotional design created in Canva / Photoshop.', src: 'assets/8.png' },
+      { type: 'graphic', title: 'Social Media Graphic', desc: 'Static promotional design created in Canva / Photoshop.', src: 'assets/9.png' },
+      { type: 'graphic', title: 'Social Media Graphic', desc: 'Static promotional design created in Canva / Photoshop.', src: 'assets/10.png' },
+      {
+        type: 'graphic',
+        title: 'Instagram Carousel Showcase',
+        desc: 'Multi-slide social carousel post (Slide 1 preview).',
+        handle: 'Instagram Carousel',
+        tag: 'Carousel',
+        hook: 'Multi-slide visual storytelling for social feeds.',
+        thumb: 'assets/thumbs/6.png',
+        url: 'https://www.instagram.com/p/DaUlNqNiNQP/?img_index=1',
+        vertical: true
+      },
+      {
+        type: 'video',
+        title: 'Ethos360 Recruitment Reel',
+        desc: 'Client TikTok campaign (@ethos360recruitment).',
+        handle: '@ethos360recruitment',
+        tag: 'Employer Brand',
+        hook: '“More reps → better judgement → stronger results.”',
+        thumb: 'assets/thumbs/1.png',
+        url: 'https://www.tiktok.com/@ethos360recruitment/video/7620462713369677077',
+        vertical: true
+      },
+      {
+        type: 'video',
+        title: 'Ethos360 Recruitment Reel',
+        desc: 'Client TikTok campaign (@ethos360recruitment).',
+        handle: '@ethos360recruitment',
+        tag: 'Employer Brand',
+        hook: '“More reps → better judgement → stronger results.”',
+        thumb: 'assets/thumbs/2.png',
+        url: 'https://www.tiktok.com/@ethos360recruitment/video/7607383070215392530',
+        vertical: true
+      },
+      {
+        type: 'video',
+        title: 'Ethos360 Recruitment Reel',
+        desc: 'Client TikTok campaign (@ethos360recruitment).',
+        handle: '@ethos360recruitment',
+        tag: 'Employer Brand',
+        hook: '“More reps → better judgement → stronger results.”',
+        thumb: 'assets/thumbs/3.png',
+        url: 'https://www.tiktok.com/@ethos360recruitment/video/7607342387433622791',
+        vertical: true
+      },
+      {
+        type: 'video',
+        title: 'Ethos360 Recruitment Reel',
+        desc: 'Client TikTok campaign (@ethos360recruitment).',
+        handle: '@ethos360recruitment',
+        tag: 'Employer Brand',
+        hook: '“More reps → better judgement → stronger results.”',
+        thumb: 'assets/thumbs/4.png',
+        url: 'https://www.tiktok.com/@ethos360recruitment/video/7598485627205684487',
+        vertical: true
+      },
+      {
+        type: 'video',
+        title: 'Ethos360 Recruitment Reel (Canva Video)',
+        desc: 'Short-form video edited in Canva for @ethos360recruitment.',
+        handle: '@ethos360recruitment',
+        tag: 'Canva Video',
+        hook: 'Created in Canva for employer brand outreach.',
+        thumb: 'assets/thumbs/5.png',
+        url: 'https://www.tiktok.com/@ethos360recruitment/video/7604708089937300756',
+        vertical: true
+      }
+    ];
+
+    const gallery = document.getElementById('creative-gallery');
+    function renderGallery(filter = 'all') {
+      gallery.innerHTML = '';
+      creativeItems
+        .filter(item => filter === 'all' || item.type === filter)
+        .forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'media-card' + (item.vertical ? ' vertical' : '');
+
+          if (item.url) {
+            const isInstagram = /instagram\.com/i.test(item.url);
+            const isTikTok = /tiktok\.com/i.test(item.url);
+            const platformName = isInstagram ? 'Instagram' : isTikTok ? 'TikTok' : 'Post';
+            const ctaLabel = isInstagram ? 'View on Instagram →' : isTikTok ? 'Watch on TikTok →' : 'Open post →';
+
+            const videoId = (item.url.match(/\/video\/(\d+)/) || [])[1] || '';
+            const igCode = (item.url.match(/\/p\/([^/?#]+)/) || [])[1] || '';
+            const theme = getThemeForId(videoId || igCode || item.title);
+            const accent = item.accent || theme.accent;
+            const gradient = item.gradient || theme.gradient;
+            const safeUrl = escapeHtml(item.url);
+            const safeTitle = escapeHtml(item.title);
+            const safeDesc = escapeHtml(item.desc || '');
+            const safeTag = escapeHtml(item.tag || (isInstagram ? 'Carousel' : 'Reel'));
+            const safeHandle = escapeHtml(item.handle || platformName);
+            const safeHook = item.hook ? escapeHtml(item.hook) : '';
+            const idBadge = videoId ? `#${escapeHtml(videoId.slice(-6))}` : (igCode ? escapeHtml(igCode) : '');
+
+            const cardPreviewHtml = `
+              <a href="${safeUrl}" target="_blank" rel="noopener"
+                 style="aspect-ratio:9/16;display:flex;flex-direction:column;justify-content:space-between;background:${gradient};color:var(--text);padding:18px;text-decoration:none;border-bottom:3px solid ${accent};">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <span style="background:rgba(15,23,42,0.75);color:${accent};border:1px solid ${accent};padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:600;">${safeTag}</span>
+                  <span style="font-size:0.74rem;color:var(--muted);">${idBadge}</span>
+                </div>
+                <div style="text-align:left;">
+                  <div style="font-size:0.82rem;color:${accent};font-weight:600;margin-bottom:6px;">${safeHandle}</div>
+                  <div style="font-size:1rem;font-weight:700;line-height:1.35;margin-bottom:8px;">${safeTitle}</div>
+                  ${safeHook ? `<div style="font-size:0.84rem;color:var(--muted);font-style:italic;">${safeHook}</div>` : ''}
+                </div>
+                <div style="font-size:0.82rem;font-weight:600;color:var(--text);">${ctaLabel}</div>
+              </a>`;
+
+            const overlayHtml = item.type === 'video'
+              ? `<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,transparent 55%,rgba(15,23,42,0.75) 100%);pointer-events:none;">
+                   <span style="width:52px;height:52px;border-radius:50%;background:rgba(15,23,42,0.82);border:2px solid ${accent};color:var(--text);display:flex;align-items:center;justify-content:center;font-size:1.15rem;padding-left:3px;">▶</span>
+                 </span>`
+              : '';
+
+            const thumbPreviewHtml = `
+              <a href="${safeUrl}" target="_blank" rel="noopener"
+                 style="position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:#0b1220;">
+                <img src="${escapeHtml(item.thumb)}" alt="${safeTitle}" loading="lazy"
+                     style="width:100%;height:100%;aspect-ratio:9/16;object-fit:cover;display:block;cursor:pointer;" />
+                ${overlayHtml}
+              </a>`;
+
+            const previewHtml = item.thumb ? thumbPreviewHtml : cardPreviewHtml;
+
+            card.innerHTML = `
+              ${previewHtml}
+              <div class="caption">
+                <strong>${safeTitle}</strong>${safeDesc}
+                <div style="margin-top:8px;">
+                  <a href="${safeUrl}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none;">${ctaLabel}</a>
+                </div>
+              </div>`;
+
+            if (item.thumb) {
+              const imgEl = card.querySelector('img');
+              if (imgEl) {
+                imgEl.addEventListener('error', () => {
+                  const linkEl = imgEl.closest('a');
+                  if (linkEl) linkEl.outerHTML = cardPreviewHtml;
+                }, { once: true });
+              }
+            }
+          } else if (item.youtube) {
+            card.innerHTML = `
+              <iframe src="https://www.youtube.com/embed/${escapeHtml(item.youtube)}" title="${escapeHtml(item.title)}" allowfullscreen></iframe>
+              <div class="caption"><strong>${escapeHtml(item.title)}</strong>${escapeHtml(item.desc || '')}</div>`;
+          } else if (item.type === 'video') {
+            const posterAttr = item.poster ? `poster="${escapeHtml(item.poster)}"` : '';
+            card.innerHTML = `
+              <video controls preload="metadata" ${posterAttr}>
+                <source src="${escapeHtml(item.src)}" type="video/mp4" />
+                Your browser does not support video playback.
+              </video>
+              <div class="caption"><strong>${escapeHtml(item.title)}</strong>${escapeHtml(item.desc || '')}</div>`;
+          } else {
+            card.innerHTML = `
+              <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.title)}" loading="lazy" onclick="openLightbox('${escapeHtml(item.src)}')" />
+              <div class="caption"><strong>${escapeHtml(item.title)}</strong>${escapeHtml(item.desc || '')}</div>`;
+          }
+          gallery.appendChild(card);
+        });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGallery(btn.dataset.filter);
+      });
+    });
+
+    renderGallery();
+
+    // Scalable Tech, AI & Systems Gallery — supports live URLs + optional local thumb/src
+    const techItems = [
+      {
+        title: 'NehemSys',
+        desc: 'Multi-tenant SaaS dashboard & client portal.',
+        tag: 'SaaS',
+        src: 'assets/11.png',
+        url: 'https://www.nehemsys.com'
+      },
+      {
+        title: 'CCF Taytay HubPortal Web app',
+        desc: 'Church hub portal, event & discipleship group management system.',
+        tag: 'Web App',
+        src: 'assets/12.png',
+        url: 'https://ccf-taytay.web.app/?v=1797793692109#/main'
+      },
+      {
+        title: 'Pickleball Web app',
+        desc: 'Pickleball club portal, match tracking & member management.',
+        tag: 'Web App',
+        src: 'assets/13.png',
+        url: 'https://pickleball-maniacs.vercel.app/'
+      },
+      {
+        title: 'KolorisePH — Interactive AR',
+        desc: 'Interactive augmented reality (AR) experience for KolorisePH.',
+        tag: 'Interactive AR',
+        src: 'assets/14.jpg',
+        url: 'https://www.facebook.com/KolorisePH'
+      }
+    ];
+
+    const techGallery = document.getElementById('tech-gallery');
+    function renderTechGallery() {
+      if (!techGallery) return;
+      techGallery.innerHTML = '';
+
+      techItems.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'media-card';
+
+        const safeTitle = escapeHtml(item.title);
+        const safeDesc = escapeHtml(item.desc || '');
+        const safeTag = escapeHtml(item.tag || 'Project');
+        const safeUrl = item.url ? escapeHtml(item.url) : '';
+        const imgPath = item.thumb || item.src || '';
+        const safeImg = imgPath ? escapeHtml(imgPath) : '';
+
+        const theme = getThemeForId(item.url || item.title || String(idx));
+        const fallbackHtml = `
+          <div style="aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;background:${theme.gradient};padding:18px;border-bottom:3px solid ${theme.accent};">
+            <span style="align-self:flex-start;background:rgba(15,23,42,0.75);color:${theme.accent};border:1px solid ${theme.accent};padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:600;">${safeTag}</span>
+            <div>
+              <div style="font-size:1.05rem;font-weight:700;color:var(--text);">${safeTitle}</div>
+              <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">${safeUrl ? safeUrl.replace(/^https?:\/\//i, '') : 'Preview'}</div>
+            </div>
+          </div>`;
+
+        const mediaHtml = safeImg
+          ? (safeUrl
+              ? `<a href="${safeUrl}" target="_blank" rel="noopener" style="display:block;">
+                   <img src="${safeImg}" alt="${safeTitle}" loading="lazy" />
+                 </a>`
+              : `<img src="${safeImg}" alt="${safeTitle}" loading="lazy" onclick="openLightbox('${safeImg}')" />`)
+          : (safeUrl
+              ? `<a href="${safeUrl}" target="_blank" rel="noopener" style="display:block;text-decoration:none;">${fallbackHtml}</a>`
+              : fallbackHtml);
+
+        const linkHtml = safeUrl
+          ? `<div><a class="card-link" href="${safeUrl}" target="_blank" rel="noopener">Visit Live Site →</a></div>`
+          : '';
+
+        card.innerHTML = `
+          ${mediaHtml}
+          <div class="caption">
+            <strong>${safeTitle}</strong>${safeDesc}
+            ${linkHtml}
+          </div>`;
+
+        if (safeImg && safeUrl) {
+          const imgEl = card.querySelector('img');
+          if (imgEl) {
+            imgEl.addEventListener('error', () => {
+              const linkEl = imgEl.closest('a');
+              if (linkEl) linkEl.outerHTML = `<a href="${safeUrl}" target="_blank" rel="noopener" style="display:block;text-decoration:none;">${fallbackHtml}</a>`;
+            }, { once: true });
+          }
+        }
+
+        techGallery.appendChild(card);
+      });
+    }
+
+    renderTechGallery();
+  </script>
+</body>
+</html>
