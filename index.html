@@ -306,6 +306,26 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 18px;
+
+    }
+    .reels-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+      margin-bottom: 28px;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(11, 18, 32, 0.82), rgba(22, 32, 51, 0.56));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: var(--inset), var(--shadow-card);
+    }
+    .reels-strip .media-card {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .reels-strip .media-card .caption {
+      padding: 11px 13px;
+      font-size: 0.82rem;
     }
     .media-card {
       background: var(--surface);
@@ -358,7 +378,55 @@
     }
     .card-link:hover { text-decoration: underline; }
 
-    /* How I Work strip */
+    .panel > .grid,
+    .panel > .section-title + .filters + .media-grid,
+    .panel > .section-title + .media-grid,
+    .how-strip,
+    .cta-box,
+    footer {
+      position: relative;
+    }
+    .panel > .grid,
+    .how-strip,
+    footer {
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(11, 18, 32, 0.42));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--inset), var(--shadow-card);
+    }
+    .panel > .grid {
+      margin-bottom: 28px;
+    }
+    .panel > .section-title {
+      margin: 34px 0 12px;
+      padding: 10px 16px;
+      background: rgba(22, 32, 51, 0.72);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+    }
+    .panel > .media-grid,
+    .panel > .reels-strip {
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.52), rgba(11, 18, 32, 0.38));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--inset), var(--shadow-card);
+    }
+    .how-strip {
+      margin: 34px 0 0;
+    }
+    .cta-box {
+      margin-top: 34px;
+    }
+    footer {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+        /* How I Work strip */
     .how-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -795,6 +863,44 @@
   </div>
 
   <script>
+    // Scroll reveal observer (defined BEFORE activateTab runs)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    function revealVisibleCards() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      document.querySelectorAll('.reveal-on-scroll:not(.visible)').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) return;
+        if (rect.top < vh * 1.15 && rect.bottom > -40) {
+          el.classList.add('visible');
+          observer.unobserve(el);
+        }
+      });
+    }
+
+    function observeCards() {
+      document.querySelectorAll('.media-card, .card, .how-step, .solution-card').forEach(el => {
+        if (!el.classList.contains('reveal-on-scroll')) {
+          el.classList.add('reveal-on-scroll');
+          observer.observe(el);
+        }
+      });
+      requestAnimationFrame(revealVisibleCards);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
     // Tool Icons for Relevant Experience Pills
     const TOOL_META = {
       canva: {
@@ -872,6 +978,7 @@
       roleCards.forEach(c => c.classList.toggle('active', c.dataset.tab === target));
       panels.forEach(p => p.classList.toggle('active', p.id === target));
       observeCards();
+      requestAnimationFrame(revealVisibleCards);
     }
 
     roleCards.forEach(card => {
@@ -986,14 +1093,31 @@
       return TIKTOK_THEMES[sum % TIKTOK_THEMES.length];
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, ch => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[ch]));
-    }
-
     // Scalable Creative Gallery — add one line per photo/video
     const creativeItems = [
+
+{
+        type: 'graphic',
+        title: 'REIP — WordPress News & Updates',
+        desc: 'Published and maintained property industry news and article updates on WordPress.',
+        handle: 'REIP WordPress',
+        tag: 'WordPress CMS',
+        hook: 'News formatting, media placement & publishing updates.',
+        thumb: 'assets/15.png',
+        url: 'https://reip.com.au/news/',
+        vertical: false
+      },
+      {
+        type: 'graphic',
+        title: 'The Real Estate Voice (TREV) — Digital Marketing Articles',
+        desc: 'Updated WordPress article content and real estate digital marketing resources.',
+        handle: 'The Real Estate Voice',
+        tag: 'WordPress CMS',
+        hook: 'Editorial updates & content alignment for real estate.',
+        thumb: 'assets/16.png',
+        url: 'https://www.therealestatevoice.com.au/digital-marketing-for-real-estate/',
+        vertical: false
+      },
       {
         type: 'graphic',
         title: 'TriCity Medical Center — Brand Banner',
@@ -1122,31 +1246,19 @@
       }
     ];
 
-    // Scroll reveal observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-
-    function observeCards() {
-      document.querySelectorAll('.media-card, .card, .how-step, .solution-card').forEach(el => {
-        if (!el.classList.contains('reveal-on-scroll')) {
-          el.classList.add('reveal-on-scroll');
-          observer.observe(el);
-        }
-      });
-    }
-
     const gallery = document.getElementById('creative-gallery');
     function renderGallery(filter = 'all') {
       gallery.innerHTML = '';
-      creativeItems
-        .filter(item => filter === 'all' || item.type === filter)
-        .forEach(item => {
+      let reelsWrap = document.getElementById('creative-reels-strip');
+      let reelsHeading = document.getElementById('creative-reels-heading');
+      if (reelsWrap) reelsWrap.remove();
+      if (reelsHeading) reelsHeading.remove();
+
+      const filtered = creativeItems.filter(item => filter === 'all' || item.type === filter);
+      const mainItems = filter === 'all' ? filtered.filter(i => !i.vertical) : filtered;
+      const reelItems = filter === 'all' ? filtered.filter(i => i.vertical) : [];
+
+      function buildCard(item) {
           const card = document.createElement('div');
           card.className = 'media-card' + (item.vertical ? ' vertical' : '');
 
@@ -1169,9 +1281,11 @@
             const safeHook = item.hook ? escapeHtml(item.hook) : '';
             const idBadge = videoId ? `#${escapeHtml(videoId.slice(-6))}` : (igCode ? escapeHtml(igCode) : '');
 
+            const previewRatio = item.vertical === true ? '9/16' : '4/3';
+
             const cardPreviewHtml = `
               <a href="${safeUrl}" target="_blank" rel="noopener"
-                 style="aspect-ratio:9/16;display:flex;flex-direction:column;justify-content:space-between;background:${gradient};color:var(--text);padding:18px;text-decoration:none;border-bottom:3px solid ${accent};">
+                 style="aspect-ratio:${previewRatio};display:flex;flex-direction:column;justify-content:space-between;background:${gradient};color:var(--text);padding:18px;text-decoration:none;border-bottom:3px solid ${accent};">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                   <span style="background:rgba(15,23,42,0.75);color:${accent};border:1px solid ${accent};padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:600;">${safeTag}</span>
                   <span style="font-size:0.74rem;color:var(--muted);">${idBadge}</span>
@@ -1192,9 +1306,9 @@
 
             const thumbPreviewHtml = `
               <a href="${safeUrl}" target="_blank" rel="noopener"
-                 style="position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:#0b1220;">
+                 style="position:relative;display:block;aspect-ratio:${previewRatio};overflow:hidden;background:#0b1220;">
                 <img src="${escapeHtml(item.thumb)}" alt="${safeTitle}" loading="lazy"
-                     style="width:100%;height:100%;aspect-ratio:9/16;object-fit:cover;display:block;cursor:pointer;" />
+                     style="width:100%;height:100%;aspect-ratio:${previewRatio};object-fit:cover;object-position:top;display:block;cursor:pointer;" />
                 ${overlayHtml}
               </a>`;
 
@@ -1235,9 +1349,28 @@
               <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.title)}" loading="lazy" onclick="openLightbox('${escapeHtml(item.src)}')" />
               <div class="caption"><strong>${escapeHtml(item.title)}</strong>${escapeHtml(item.desc || '')}</div>`;
           }
-          gallery.appendChild(card);
-        });
+          return card;
+        }
+      mainItems.forEach(item => gallery.appendChild(buildCard(item)));
+      if (reelItems.length) {
+        reelsHeading = document.createElement('h4');
+        reelsHeading.id = 'creative-reels-heading';
+        reelsHeading.className = 'section-title';
+        reelsHeading.style.fontSize = '1rem';
+        reelsHeading.style.marginTop = '32px';
+        reelsHeading.style.marginBottom = '10px';
+        reelsHeading.style.paddingLeft = '12px';
+        reelsHeading.style.borderLeft = '3px solid var(--accent)';
+        reelsHeading.textContent = 'Short-Form Reels & Carousels (Mobile 9:16)';
+        reelsWrap = document.createElement('div');
+        reelsWrap.id = 'creative-reels-strip';
+        reelsWrap.className = 'reels-strip';
+        reelItems.forEach(item => reelsWrap.appendChild(buildCard(item)));
+        gallery.insertAdjacentElement('afterend', reelsHeading);
+        reelsHeading.insertAdjacentElement('afterend', reelsWrap);
+      }
       observeCards();
+      revealVisibleCards();
     }
 
     document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -1245,6 +1378,7 @@
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         renderGallery(btn.dataset.filter);
+        revealVisibleCards();
       });
     });
 
@@ -1366,6 +1500,9 @@
       const bar = document.getElementById('scroll-progress');
       if (bar) bar.style.width = percent + '%';
     }, { passive: true });
+
+    window.addEventListener('scroll', revealVisibleCards, { passive: true });
+    window.addEventListener('resize', revealVisibleCards, { passive: true });
 
     observeCards();
   </script>
